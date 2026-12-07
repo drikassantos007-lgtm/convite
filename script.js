@@ -447,5 +447,3 @@ function abrirWhatsApp(nome) {
     window.location.href = url;
 
 }
-
-});
