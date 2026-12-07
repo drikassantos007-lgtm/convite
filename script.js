@@ -433,12 +433,12 @@ function abrirWhatsApp(nome) {
     const telefone = "5541984725913";
 
     const mensagem =
-        `Oi! Aqui é ${nome}. ♡\n\n` +
+        `Oi! Aqui é ${nome}. \n\n` +
         `Confirmo minha presença na comemoração ` +
         `dos seus 24 anos!\n\n` +
         `Data: 14/12 às 20h\n` +
         `Local: Espeto Mania\n\n` +
-        `Até lá! ♥`;
+        `Até lá!`;
 
     const url =
         `https://wa.me/${telefone}?text=` +
