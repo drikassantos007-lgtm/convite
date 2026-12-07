@@ -268,41 +268,88 @@ audio.addEventListener("error", () => {
 });
 
 
+
 // ==========================================
-// CONFIRMAÇÃO PELO WHATSAPP
+// CONFIRMAÇÃO PELO SUPABASE
 // ==========================================
 
-formulario.addEventListener("submit", event => {
+const statusConfirmacao =
+    document.querySelector("#statusConfirmacao");
+
+const botaoConfirmar =
+    document.querySelector("#confirmarPresenca");
+
+formulario.addEventListener("submit", async event => {
 
     event.preventDefault();
 
     const nome = document
         .querySelector("#nome")
         .value
-        .trim();
+        .trim()
+        .replace(/\s+/g, " ");
 
-    if (!nome) {
+    if (!nome) return;
 
-        alert("Por favor, informe seu nome.");
+    botaoConfirmar.disabled = true;
 
-        return;
+    botaoConfirmar.textContent = "Confirmando...";
+
+    statusConfirmacao.textContent = "";
+
+    try {
+
+        const { error } = await banco
+            .from("confirmacoes")
+            .insert({ nome: nome });
+
+        if (error) {
+
+            if (error.code === "23505") {
+
+                statusConfirmacao.textContent =
+                    "Já existe uma confirmação com esse nome! ♡";
+
+            } else {
+
+                statusConfirmacao.textContent =
+                    "Não foi possível confirmar. Tente novamente.";
+
+                console.error(error);
+
+            }
+
+            botaoConfirmar.disabled = false;
+
+            botaoConfirmar.textContent =
+                "Confirmar presença ♥";
+
+            return;
+
+        }
+
+        statusConfirmacao.textContent =
+            `Obrigada, ${nome}! Sua presença está confirmada. ♡`;
+
+        botaoConfirmar.textContent =
+            "✓ Presença confirmada";
+
+        document.querySelector("#nome").disabled = true;
+
+        soltarConfetes();
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        statusConfirmacao.textContent =
+            "Erro de conexão. Tente novamente.";
+
+        botaoConfirmar.disabled = false;
+
+        botaoConfirmar.textContent =
+            "Confirmar presença ♥";
 
     }
-
-    const telefone = "5541984725913";
-
-    const mensagem =
-        `Oi! Aqui é ${nome}.\n\n` +
-        `Confirmo minha presença na comemoração ` +
-        `dos seus 24 anos!\n\n` +
-        `Data: 14/12 às 20h\n` +
-        `Local: Espeto Mania\n\n` +
-        `Até lá!`;
-
-    const url =
-        `https://wa.me/${telefone}?text=` +
-        encodeURIComponent(mensagem);
-
-    window.location.href = url;
 
 });
