@@ -1,0 +1,712 @@
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --vinho: #650c12;
+    --vermelho: #a5202c;
+    --creme: #f1dfad;
+    --papel: #f2e2ba;
+    --texto: #74121b;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+
+    background-color: #d9cda6;
+    background-image: repeating-linear-gradient(
+        0deg,
+        #ffffff11 0 1px,
+        transparent 1px 4px
+    );
+
+    color: #f8eacb;
+    font-family: Georgia, serif;
+}
+
+main {
+    width: min(960px, 100%);
+}
+
+/* CENÁRIO PRINCIPAL */
+
+.scene {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 540px;
+    padding: 55px 70px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--vinho);
+    border: 1px solid #6a1718;
+
+    box-shadow:
+        8px 10px 0 #49301e40,
+        0 12px 40px #39201840;
+}
+
+/* RECORTES DE TECIDO XADREZ */
+
+.scene::before,
+.scene::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    background-color: #e9d5b5;
+
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            #a52c3280 0 20px,
+            transparent 20px 40px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #a52c3280 0 20px,
+            transparent 20px 40px
+        );
+
+    width: 160px;
+    height: 100%;
+    top: 0;
+
+    transform: rotate(-8deg) scale(1.2);
+}
+
+.scene::before {
+    left: -85px;
+}
+
+.scene::after {
+    right: -75px;
+    transform: rotate(8deg) scale(1.2);
+}
+
+/* TEXTO DA ABERTURA */
+
+.center {
+    text-align: center;
+    z-index: 1;
+}
+
+.center p {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    margin: 0;
+}
+
+.center h1 {
+    font: bold 34px Georgia, serif;
+    margin: 8px 0 28px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    position: relative;
+    display: block;
+
+    width: 250px;
+    height: 165px;
+    margin: auto;
+
+    background: #e9e1ce;
+    border: 1px solid #b9aa92;
+
+    box-shadow: 4px 8px 12px #21000066;
+
+    cursor: pointer;
+    transform: rotate(-3deg);
+    transition: transform 0.3s ease;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+.envelope:hover {
+    transform: rotate(0) scale(1.06);
+}
+
+.envelope::before,
+.envelope::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: #f6efdf;
+
+    clip-path: polygon(
+        0 0,
+        50% 59%,
+        100% 0
+    );
+
+    filter: drop-shadow(0 2px 2px #776655);
+}
+
+.envelope::after {
+    background: #dcd0ba;
+
+    clip-path: polygon(
+        0 100%,
+        50% 42%,
+        100% 100%
+    );
+}
+
+.envelope span {
+    position: absolute;
+    z-index: 2;
+    top: 48%;
+    left: 46%;
+
+    color: #971b26;
+    font-size: 25px;
+}
+
+/* BOTÕES */
+
+.choices {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+button,
+a,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    cursor: pointer;
+}
+
+.choices button,
+.paperbutton {
+    background: var(--creme);
+    color: var(--texto);
+
+    border: 1px solid #b89b66;
+    padding: 9px 24px;
+
+    font-weight: bold;
+    text-decoration: none;
+
+    box-shadow: 3px 3px #21000044;
+
+    transition: background 0.2s;
+}
+
+.choices button:hover,
+.paperbutton:hover {
+    background: #fff0d2;
+}
+
+#recado {
+    min-height: 35px;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* RECORTES DE PAPEL ENVELHECIDO */
+
+.news,
+.scrap {
+    position: absolute;
+
+    background: #c6ae80;
+    color: #57422c;
+
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 2px;
+
+    padding: 24px;
+    width: 220px;
+
+    transform: rotate(-28deg);
+
+    left: -55px;
+    top: -35px;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 82%,
+        90% 89%,
+        80% 83%,
+        70% 95%,
+        60% 88%,
+        50% 100%,
+        0 90%
+    );
+}
+
+.scrap {
+    left: auto;
+    top: auto;
+    right: -55px;
+    bottom: -40px;
+
+    height: 130px;
+
+    transform: rotate(-25deg);
+
+    background: repeating-linear-gradient(
+        0deg,
+        #a99570 0 1px,
+        #dfc99e 1px 5px
+    );
+}
+
+/* DECORAÇÕES */
+
+.balloons {
+    position: absolute;
+    right: 9%;
+    top: 9%;
+
+    font-size: 85px;
+    color: #b72a39;
+
+    text-shadow: 3px 5px #38040a;
+
+    transform: rotate(12deg);
+}
+
+.balloons i,
+.balloons b {
+    position: absolute;
+    font-style: normal;
+    font-size: 55px;
+    color: #d99199;
+
+    left: -35px;
+    top: 50px;
+}
+
+.balloons b {
+    left: 30px;
+    top: 65px;
+    color: #ead2c0;
+}
+
+.flowers {
+    position: absolute;
+    left: 7%;
+    bottom: 15%;
+
+    font-size: 70px;
+    line-height: 0.7;
+    color: #d13b48;
+
+    transform: rotate(-17deg);
+    text-shadow: 2px 2px var(--creme);
+}
+
+/* SEGUNDA TELA */
+
+.inside {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 55px 65px;
+}
+
+/* IMAGEM ORIGINAL DO CONVITE */
+
+.art {
+    transform: rotate(-3deg);
+    box-shadow: 5px 8px 12px #21000088;
+    max-width: 380px;
+}
+
+.art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* CARTA COM INFORMAÇÕES */
+
+.letter {
+    background: var(--papel);
+    color: var(--texto);
+
+    padding: 28px;
+
+    transform: rotate(2deg);
+
+    box-shadow: 4px 5px 0 #2c000055;
+
+    text-align: center;
+}
+
+.letter h1 {
+    font-size: 38px;
+    margin: 10px 0;
+}
+
+.letter h2 {
+    margin: 12px 0;
+}
+
+.letter p {
+    line-height: 1.5;
+}
+
+.tiny,
+small {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.date {
+    font-weight: bold;
+}
+
+/* LOCALIZAÇÃO E CONFIRMAÇÃO */
+
+.paperbutton {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+
+    background: #78121c;
+    color: #fff0d2;
+    border: 0;
+}
+
+.paperbutton:hover {
+    background: #a12835;
+}
+
+form {
+    margin-top: 22px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+
+    border: 1px solid #a97b69;
+    background: #fff7e4;
+    color: var(--texto);
+}
+
+input:focus {
+    outline: 2px solid var(--vermelho);
+}
+
+/* CONTROLE DE MÚSICA */
+
+.music {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+
+    background: var(--creme);
+    color: var(--texto);
+
+    border: 1px solid #a97b69;
+    padding: 8px;
+
+    z-index: 5;
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+
+.reveal {
+    animation: reveal 0.6s ease both;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 12px 12px 55px;
+    }
+
+    .scene {
+        padding: 60px 28px;
+        min-height: 75svh;
+    }
+
+    .inside {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 35px 28px;
+    }
+
+    .balloons {
+        font-size: 45px;
+        right: 10%;
+        top: 6%;
+    }
+
+    .balloons i,
+    .balloons b {
+        font-size: 30px;
+        top: 30px;
+    }
+
+    .flowers {
+        font-size: 40px;
+        bottom: 8%;
+    }
+
+    .news {
+        width: 150px;
+        font-size: 9px;
+    }
+
+    .letter {
+        padding: 20px;
+    }
+
+    .art {
+        margin: auto;
+    }
+
+    .envelope {
+        width: 210px;
+        height: 140px;
+    }
+
+    .scene::before,
+    .scene::after {
+        width: 110px;
+    }
+
+    .scene::before {
+        left: -65px;
+    }
+
+    .scene::after {
+        right: -65px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.flowers {
+    position: absolute;
+    left: 5%;
+    bottom: 8%;
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
+
+.flowers img {
+    width: 130px;
+    height: auto;
+    filter: drop-shadow(3px 5px 3px #0005);
+}
+
+@media (max-width: 650px) {
+    .flowers img {
+        width: 75px;
+    }
+}
+
+
+/* TELA DE RECUSA */
+
+.refusal-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+}
+
+.refusal-subtitle {
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #f1dfad;
+}
+
+.refusal h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 6vw, 52px);
+    line-height: 1.1;
+    color: #f1dfad;
+    margin: 20px 0;
+}
+
+.refusal p {
+    font-size: 17px;
+    margin: 30px 0 20px;
+}
+
+.stickers {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 30px auto;
+}
+
+.stickers img {
+    width: 28%;
+    max-width: 150px;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: #fff7e4;
+    padding: 6px;
+    border: 4px solid #fff7e4;
+    box-shadow: 4px 5px 8px #0005;
+    animation: stickerFloat 3s ease-in-out infinite;
+}
+
+.stickers img:nth-child(1) {
+    rotate: -12deg;
+}
+
+.stickers img:nth-child(2) {
+    rotate: 5deg;
+    animation-delay: .4s;
+}
+
+.stickers img:nth-child(3) {
+    rotate: 12deg;
+    animation-delay: .8s;
+}
+
+#segundaChance {
+    background: #f1dfad;
+    color: #650c12;
+    border: none;
+    padding: 15px 24px;
+    font-weight: bold;
+    box-shadow: 4px 4px #310006;
+    transition: transform .2s;
+}
+
+#segundaChance:hover {
+    transform: scale(1.05);
+}
+
+@keyframes stickerFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* BOTÃO VOLTAR */
+
+.btn-voltar {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 10;
+
+    background: #f1dfad;
+    color: #650c12;
+
+    border: 1px solid #b89b66;
+    padding: 9px 18px;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 3px 3px 0 #310006;
+
+    transform: rotate(-3deg);
+
+    transition: all 0.25s ease;
+}
+
+.btn-voltar:hover {
+    background: #fff0d2;
+    transform: rotate(0deg) scale(1.05);
+}
+
+.btn-voltar:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 650px) {
+
+    .btn-voltar {
+        top: 10px;
+        left: 10px;
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+
+    .refusal,
+    .inside {
+        padding-top: 65px;
+    }
+
+}
+
+
+/* IMAGEM DOS CORAÇÕES */
+
+.balloons {
+    position: absolute;
+    top: 5%;
+    right: 6%;
+
+    transform: rotate(12deg);
+    pointer-events: none;
+
+    animation: flutuarCoracoes 4s ease-in-out infinite;
+}
+
+.balloons img {
+    display: block;
+    width: 150px;
+    height: auto;
+
+    filter: drop-shadow(4px 5px 4px #0004);
+}

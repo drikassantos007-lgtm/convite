@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#650c12">
+
+    <title>Meus 24 anos | Birthday Party</title>
+
+    <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script defer src="script.js"></script>
+</head>
+<body>
+
+    <main>
+
+        <!-- TELA INICIAL -->
+        <section id="capa" class="scene">
+
+            <div class="news">
+                SPECIAL EDITION<br>
+                ♥ BIRTHDAY ♥<br>
+                14 DECEMBER<br>
+                YOU ARE INVITED<br>
+                CELEBRATE WITH ME
+            </div>
+
+            <div class="balloons" aria-hidden="true">
+    <img src="assets/stars.png" alt="">
+</div>
+
+            <div class="flowers" aria-hidden="true">
+    <img src="assets/laco.png" alt="">
+</div>
+
+            <div class="center">
+
+                <p>Você recebeu uma carta!</p>
+
+                <h1>Quer abrir?</h1>
+
+                <button
+                    id="abrir"
+                    class="envelope"
+                    aria-label="Abrir carta"
+                >
+                    <span>♡</span>
+                </button>
+
+                <div class="choices">
+                    <button id="nao">NÃO</button>
+                    <button id="abrirTexto">SIM</button>
+                </div>
+
+                <p id="recado" aria-live="polite"></p>
+
+            </div>
+
+            <div class="scrap" aria-hidden="true">
+    SPECIAL BIRTHDAY<br>
+    DECEMBER 14—2026<br>
+    A NIGHT TO REMEMBER<br>
+    CELEBRATE WITH ME<br>
+    TWENTY FOUR YEARS<br>
+    WITH LOVE AND HAPPINESS<br>
+    HAPPY BIRTHDAY TO ME<br>
+    SPECIAL BIRTHDAY EDITION<br>
+    A NIGHT TO REMEMBER
+</div>
+
+        </section>
+
+
+<!-- TELA DO NÃO -->
+
+<section id="recusa" class="scene refusal" hidden>
+
+<button class="btn-voltar" type="button">
+    ← Voltar
+</button>
+
+    <div class="news">
+        BREAKING NEWS<br>
+        CONVIDADO REBELDE<br>
+        DETECTADO
+    </div>
+
+    <div class="refusal-content">
+
+        <span class="refusal-subtitle">
+            Você tem certeza?
+        </span>
+
+        <h1>Não o quê,<br>seu incompetente?</h1>
+
+        <div class="stickers">
+
+            <img
+                src="assets/figurinha1.webp.jpg"
+                alt="Figurinha desconfiada"
+            >
+
+            <img
+                src="assets/figurinha2.webp.jpg"
+                alt="Figurinha indignada"
+            >
+
+            <img
+                src="assets/figurinha3.webp.jpg"
+                alt="Figurinha de óculos"
+            >
+
+        </div>
+
+        <p>
+            Vou fingir que você clicou errado.
+        </p>
+
+        <button id="segundaChance">
+            Tá bom, vou parar de ser incompetente!
+        </button>
+
+    </div>
+
+    <div class="scrap" aria-hidden="true">
+    SPECIAL BIRTHDAY<br>
+    DECEMBER 14—2026<br>
+    A NIGHT TO REMEMBER<br>
+    CELEBRATE WITH ME<br>
+    TWENTY FOUR YEARS<br>
+    WITH LOVE AND HAPPINESS<br>
+    HAPPY BIRTHDAY TO ME<br>
+    SPECIAL BIRTHDAY EDITION<br>
+    A NIGHT TO REMEMBER
+</div>
+
+</section>
+
+
+        <!-- CONVITE PRINCIPAL -->
+        <section id="convite" class="scene inside" hidden>
+
+          <button class="btn-voltar" type="button">
+    ← Voltar
+</button>
+
+            <div class="news">
+                BIRTHDAY EDITION<br>
+                14 DECEMBER<br>
+                WITH LOVE
+            </div>
+
+            <div class="art">
+
+                <img
+                    src="convite-original.webp.jpeg"
+                    alt="Convite de aniversário de 24 anos"
+                >
+
+            </div>
+
+            <div class="letter">
+
+                <span class="tiny">
+                    UMA NOITE ESPECIAL
+                </span>
+
+                <h1>Meus 24 anos</h1>
+
+                <p>
+                    Como boa sagitariana, quero celebrar
+                    essa nova fase com alegria, música
+                    e gente querida!
+                </p>
+
+                <p>
+                    Você está convidado(a) para comemorar
+                    comigo essa data tão especial!
+                </p>
+
+                <p class="date">
+                    Segunda-feira, 14 de dezembro
+                    <br>
+                    Às 20h
+                </p>
+
+                <h2>Espeto Mania</h2>
+
+                <a
+                    class="paperbutton"
+                    href="https://share.google/YXVdnJRWkiQ5i0I6J"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    ⌖ Ver localização
+                </a>
+
+                <form id="rsvp">
+
+                    <label for="nome">
+                        Obs.: O consumo de alimentos será por conta de cada convidado.
+                    </label>
+
+                    <input
+                        id="nome"
+                        type="text"
+                        required
+                        maxlength="100"
+                        placeholder="Seu nome"
+                        autocomplete="name"
+                    >
+
+                    <button
+                        class="paperbutton"
+                        type="submit"
+                    >
+                        Confirmar presença ♥
+                    </button>
+
+                </form>
+
+                <small>
+                    Confirmação pelo WhatsApp
+                </small>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- CONTROLE DE MÚSICA -->
+    <button
+        id="music"
+        class="music"
+        aria-pressed="false"
+    >
+        ♫ Música: desligada
+    </button>
+
+    <audio id="musicaFundo" loop preload="none">
+    <source src="assets/musica.mp3" type="audio/mpeg">
+
+</audio>
+</body>
+</html>
