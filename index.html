@@ -8,10 +8,21 @@
 
     <title>Meus 24 anos | Birthday Party</title>
 
-    <link rel="stylesheet" href="style.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+   
+<link rel="stylesheet" href="style.css">
+
+<script defer
+    src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js">
+</script>
+
+<script defer
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+</script>
+
+<script defer src="supabase.js"></script>
 
 <script defer src="script.js"></script>
+
 </head>
 <body>
 
@@ -198,34 +209,38 @@
                     ⌖ Ver localização
                 </a>
 
-                <form id="rsvp">
+                
+<form id="rsvp">
 
-                    <label for="nome">
-                        Obs.: O consumo de alimentos será por conta de cada convidado.
-                    </label>
+    <label for="nome">
+        Obs.: O consumo de alimentos será por conta de cada convidado.
+    </label>
 
-                    <input
-                        id="nome"
-                        type="text"
-                        required
-                        maxlength="100"
-                        placeholder="Seu nome"
-                        autocomplete="name"
-                    >
+    <input
+        id="nome"
+        type="text"
+        required
+        maxlength="100"
+        placeholder="Seu nome completo"
+        autocomplete="name"
+    >
 
-                    <button
-                        class="paperbutton"
-                        type="submit"
-                    >
-                        Confirmar presença ♥
-                    </button>
+    <button
+        id="confirmarPresenca"
+        class="paperbutton"
+        type="submit"
+    >
+        Confirmar presença ♥
+    </button>
 
-                </form>
+    <p id="statusConfirmacao" aria-live="polite"></p>
 
-                <small>
-                    Confirmação pelo WhatsApp
-                </small>
+</form>
 
+<small>
+    Sua confirmação será registrada automaticamente.
+</small>
+                
             </div>
 
         </section>
