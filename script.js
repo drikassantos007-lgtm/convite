@@ -269,8 +269,10 @@ audio.addEventListener("error", () => {
 
 
 
+
 // ==========================================
-// CONFIRMAÇÃO PELO SUPABASE
+// CONFIRMAÇÃO DE PRESENÇA
+// SUPABASE + WHATSAPP
 // ==========================================
 
 const statusConfirmacao =
@@ -279,76 +281,173 @@ const statusConfirmacao =
 const botaoConfirmar =
     document.querySelector("#confirmarPresenca");
 
-formulario.addEventListener("submit", async event => {
+const botaoWhats =
+    document.querySelector("#confirmarWhats");
 
-    event.preventDefault();
+const campoNome =
+    document.querySelector("#nome");
 
-    const nome = document
-        .querySelector("#nome")
-        .value
+let enviando = false;
+
+
+// ==========================================
+// SALVAR NO BANCO DE DADOS
+// ==========================================
+
+async function salvarPresenca(nome) {
+
+    const { error } = await banco
+        .from("confirmacoes")
+        .insert({ nome: nome });
+
+    if (error) {
+
+        // Nome já registrado
+
+        if (error.code === "23505") {
+            return "duplicado";
+        }
+
+        throw error;
+
+    }
+
+    return "confirmado";
+
+}
+
+
+// ==========================================
+// PROCESSAR CONFIRMAÇÃO
+// ==========================================
+
+async function confirmarPresenca(peloWhatsApp = false) {
+
+    if (enviando) return;
+
+    const nome = campoNome.value
         .trim()
         .replace(/\s+/g, " ");
 
-    if (!nome) return;
+    if (!nome) {
+
+        statusConfirmacao.textContent =
+            "Por favor, informe seu nome. ♡";
+
+        campoNome.focus();
+
+        return;
+
+    }
+
+    enviando = true;
 
     botaoConfirmar.disabled = true;
+    botaoWhats.disabled = true;
 
-    botaoConfirmar.textContent = "Confirmando...";
-
-    statusConfirmacao.textContent = "";
+    statusConfirmacao.textContent =
+        "Registrando sua presença...";
 
     try {
 
-        const { error } = await banco
-            .from("confirmacoes")
-            .insert({ nome: nome });
+        const resultado = await salvarPresenca(nome);
 
-        if (error) {
+        if (resultado === "duplicado") {
 
-            if (error.code === "23505") {
+            statusConfirmacao.textContent =
+                "Já existe uma confirmação com esse nome! ♡";
 
-                statusConfirmacao.textContent =
-                    "Já existe uma confirmação com esse nome! ♡";
+        } else {
 
-            } else {
+            statusConfirmacao.textContent =
+                `Obrigada, ${nome}! Sua presença está confirmada. ♡`;
 
-                statusConfirmacao.textContent =
-                    "Não foi possível confirmar. Tente novamente.";
-
-                console.error(error);
-
-            }
-
-            botaoConfirmar.disabled = false;
-
-            botaoConfirmar.textContent =
-                "Confirmar presença ♥";
-
-            return;
+            soltarConfetes();
 
         }
 
-        statusConfirmacao.textContent =
-            `Obrigada, ${nome}! Sua presença está confirmada. ♡`;
-
         botaoConfirmar.textContent =
-            "✓ Presença confirmada";
-
-        document.querySelector("#nome").disabled = true;
-
-        soltarConfetes();
+            "✓ Presença registrada";
 
     } catch (erro) {
 
         console.error(erro);
 
         statusConfirmacao.textContent =
-            "Erro de conexão. Tente novamente.";
+            "Não foi possível registrar sua presença automaticamente.";
+
+        // WhatsApp continua disponível caso o banco falhe
+
+        if (!peloWhatsApp) return;
+
+    } finally {
+
+        enviando = false;
 
         botaoConfirmar.disabled = false;
+        botaoWhats.disabled = false;
 
-        botaoConfirmar.textContent =
-            "Confirmar presença ♥";
+    }
+
+    // Abrir WhatsApp, se essa opção foi escolhida
+
+    if (peloWhatsApp) {
+
+        abrirWhatsApp(nome);
+
+    }
+
+}
+
+
+// ==========================================
+// CONFIRMAÇÃO AUTOMÁTICA
+// ==========================================
+
+formulario.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    confirmarPresenca(false);
+
+});
+
+
+// ==========================================
+// CONFIRMAÇÃO PELO WHATSAPP
+// ==========================================
+
+botaoWhats.addEventListener("click", () => {
+
+    confirmarPresenca(true);
+
+});
+
+
+// ==========================================
+// ABRIR WHATSAPP
+// ==========================================
+
+function abrirWhatsApp(nome) {
+
+    const telefone = "5541984725913";
+
+    const mensagem =
+        `Oi! Aqui é ${nome}. ♡\n\n` +
+        `Confirmo minha presença na comemoração ` +
+        `dos seus 24 anos!\n\n` +
+        `Data: 14/12 às 20h\n` +
+        `Local: Espeto Mania\n\n` +
+        `Até lá! ♥`;
+
+    const url =
+        `https://wa.me/${telefone}?text=` +
+        encodeURIComponent(mensagem);
+
+    window.location.href = url;
+
+}
+
 
     }
 
