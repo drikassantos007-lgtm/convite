@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta name="theme-color" content="#650c12">
+
+    <title>Painel | Meus 24 anos</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+
+    <script defer src="supabase.js"></script>
+
+    <script defer src="admin.js"></script>
+
+</head>
+
+<body>
+
+    <!-- TELA DE LOGIN -->
+
+    <section id="login" class="login">
+
+        <div class="login-card">
+
+            <img src="assets/laco.png" class="laco" alt="">
+
+            <span class="subtitle">
+                PRIVATE BIRTHDAY EDITION
+            </span>
+
+            <h1>Área privada ♡</h1>
+
+            <p>Acesso exclusivo da aniversariante.</p>
+
+            <form id="loginForm">
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Seu e-mail"
+                    autocomplete="username"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="senha"
+                    placeholder="Sua senha"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">
+                    Entrar ♡
+                </button>
+
+            </form>
+
+            <p id="loginStatus" aria-live="polite"></p>
+
+            <a href="index.html">
+                ← Voltar ao convite
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAINEL ADMINISTRATIVO -->
+
+    <main id="painel" hidden>
+
+        <header>
+
+            <div>
+
+                <span class="subtitle">
+                    SPECIAL BIRTHDAY EDITION
+                </span>
+
+                <h1>Meus 24 anos ♡</h1>
+
+                <p>Painel de convidados</p>
+
+            </div>
+
+            <button id="sair">
+                Sair
+            </button>
+
+        </header>
+
+
+        <section class="estatisticas">
+
+            <article class="stat">
+
+                <span>Presenças confirmadas</span>
+
+                <strong id="total">—</strong>
+
+                <small>Total de convidados</small>
+
+            </article>
+
+            <article class="stat">
+
+                <span>Confirmações hoje</span>
+
+                <strong id="hoje">—</strong>
+
+                <small>Novas confirmações</small>
+
+            </article>
+
+        </section>
+
+
+        <section class="lista">
+
+            <h2>Lista de convidados ♡</h2>
+
+            <div class="ferramentas">
+
+                <input
+                    id="pesquisa"
+                    type="search"
+                    placeholder="Pesquisar convidado..."
+                >
+
+                <button id="atualizar">
+                    ↻ Atualizar
+                </button>
+
+                <button id="exportar">
+                    ↓ Exportar CSV
+                </button>
+
+            </div>
+
+            <p id="painelStatus" aria-live="polite"></p>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Nome</th>
+
+                            <th>Data da confirmação</th>
+
+                            <th>Status</th>
+
+                            <th>Ação</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="convidados"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+
+            Birthday Party — 14.12.2026 ♡
+
+        </footer>
+
+    </main>
+
+</body>
+</html>
