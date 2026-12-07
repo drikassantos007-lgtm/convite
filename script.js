@@ -448,7 +448,4 @@ function abrirWhatsApp(nome) {
 
 }
 
-
-    }
-
 });
