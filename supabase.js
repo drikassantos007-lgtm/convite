@@ -1,4 +1,4 @@
-const SUPABASE_URL = "https://qlznlqobehwwlohmfcvy.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://qlznlqobehwwlohmfcvy.supabase.co";
 
 const SUPABASE_KEY = "sb_publishable_QLNWbuv-hYa5fWbv9xRszw_PpHER6SX";
 
