@@ -436,7 +436,7 @@ function abrirWhatsApp(nome) {
         `Oi! Aqui é ${nome}. \n\n` +
         `Confirmo minha presença na comemoração ` +
         `dos seus 24 anos!\n\n` +
-        `Data: 14/12 às 20h\n` +
+        `Data: 14/12 às 19:30h\n` +
         `Local: Espeto Mania\n\n` +
         `Até lá!`;
 
